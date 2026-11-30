@@ -81,6 +81,22 @@
   .confetti{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden}
   .confetti i{position:absolute;top:-20px;width:9px;height:14px;border-radius:2px;animation:fall linear forwards}
   @keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.6}}
+  .upsell{padding:50px 0 20px}
+  .up-card{background:var(--wine);border:2px solid var(--lav);border-radius:22px;padding:28px 22px;box-shadow:0 0 0 6px rgba(201,181,245,.12),0 24px 50px rgba(0,0,0,.4)}
+  .up-tag{display:inline-block;background:var(--lav);color:var(--wine);font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:7px 12px;border-radius:8px;margin-bottom:16px}
+  .up-card h2{font-size:clamp(26px,7vw,34px);margin-bottom:14px}
+  .up-card h2 span{color:var(--lav)}
+  .up-card p{opacity:.85;font-size:16px;margin-bottom:16px}
+  .up-card ul{list-style:none;margin-bottom:20px}
+  .up-card li{padding:10px 0 10px 30px;position:relative;border-bottom:1px dashed rgba(255,254,222,.2);font-size:15px}
+  .up-card li:before{content:"🤳🏽";position:absolute;left:0}
+  .up-price{display:flex;align-items:baseline;gap:12px}
+  .up-price s{opacity:.55;font-size:20px}
+  .up-price b{font-size:46px;font-weight:800;color:var(--lav);letter-spacing:-.03em}
+  .up-spots{display:inline-block;margin-left:8px;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--cream);border:1.5px solid var(--cream);padding:6px 10px;border-radius:8px;animation:blink 1.6s ease-in-out infinite}
+  @keyframes blink{50%{opacity:.45}}
+  .up-price span{font-size:15px;font-weight:600;opacity:.85}
+  .up-price span:last-child{opacity:1}
   @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
@@ -129,12 +145,22 @@
   </div>
 </section>
 
-<section class="bring">
+<section class="upsell">
   <div class="wrap">
-    <div class="big1">1</div>
-    <h2>Your homework before we start</h2>
-    <p>Pick one offer you already sell. We'll use it all week, so every change you make goes onto something that can make you money.</p>
-    <a class="btn" href="https://www.instagram.com/jesspinili" target="_blank" rel="noopener">Come say hi on Instagram →</a>
+    <div class="up-card">
+      <span class="up-tag">Want my eyes on YOUR socials?</span>
+      <span class="up-spots">Only 3 spots left</span>
+      <h2>Your socials might be getting attention. <span>But are they getting you customers?</span></h2>
+      <p>Get a private, personalised video audit of one platform of your choice. I'll go through your bio, positioning, content and calls to action, show you where buyers are losing interest and tell you exactly what to change first.</p>
+      <ul>
+        <li>A 20–30 minute private video walking through your audit</li>
+        <li>A ranked list of which changes to make first</li>
+        <li>The metrics to track so you know it's working</li>
+        <li>No calls to book. Delivered within 5 business days</li>
+      </ul>
+      <div class="up-price"><span>Was <s>$555</s></span><span>Now <b>$197</b></span></div>
+      <a class="btn" href="https://www.jessicapinili.com/social-media-audit" target="_blank" rel="noopener">Get My Social Media Audit →</a>
+    </div>
   </div>
 </section>
 
