@@ -370,6 +370,33 @@
   .bio-pic:hover{animation-duration:.6s}
   @keyframes jiggle{0%,70%,100%{transform:rotate(0)}74%{transform:rotate(-2.5deg)}78%{transform:rotate(2.5deg)}82%{transform:rotate(-1.8deg)}86%{transform:rotate(1.2deg)}90%{transform:rotate(-.5deg)}}
 
+  /* ===== Day 1-5 ===== */
+  .days5{background:#1C010C;padding:64px 0 50px}
+  .d5-sub{font-size:20px;font-weight:700;line-height:1.35;color:var(--cream);margin-bottom:22px}
+  .d5-sub span{color:var(--lav)}
+  .d5-flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:28px}
+  .d5-flow span{background:rgba(201,181,245,.14);border:1px solid rgba(201,181,245,.35);color:var(--lav);font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:6px 9px;border-radius:7px}
+  .d5-flow i{font-style:normal;color:var(--cream);opacity:.5;font-size:13px}
+  .dd-list{position:relative}
+  .dd-list:before{content:"";position:absolute;left:35px;top:20px;bottom:20px;width:2px;background:linear-gradient(var(--lav),rgba(201,181,245,.1))}
+  .dd{position:relative;display:flex;gap:16px;align-items:flex-start;margin-bottom:16px}
+  .dd-num{flex:none;width:72px;height:72px;border-radius:16px;background:var(--lav);color:var(--wine);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:30px;font-weight:800;letter-spacing:-.04em;line-height:1;box-shadow:0 4px 0 #6A040F;position:relative;z-index:1}
+  .dd-num small{font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;margin-bottom:3px}
+  .dd-body{flex:1;background:#3C050F;border:1px solid rgba(201,181,245,.2);border-radius:16px;padding:16px 18px;transition:border-color .2s,transform .2s}
+  .dd:hover .dd-body{border-color:var(--lav);transform:translateX(3px)}
+  .dd-k{display:block;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--lav);margin-bottom:4px}
+  .dd-body h3{font-size:19px;line-height:1.25;color:var(--cream);margin-bottom:6px;text-transform:none;letter-spacing:-.01em}
+  .dd-body p{font-size:15px;color:var(--cream);opacity:.8}
+  @media(max-width:420px){.dd-num{width:58px;height:58px;font-size:24px}.dd-list:before{left:28px}}
+
+  .d5-flow i{display:inline-block;animation:d5Pulse 1.4s ease-in-out infinite;color:var(--lav)!important;opacity:1!important}
+  .d5-flow i:nth-of-type(2){animation-delay:.2s}.d5-flow i:nth-of-type(3){animation-delay:.4s}.d5-flow i:nth-of-type(4){animation-delay:.6s}
+  @keyframes d5Pulse{0%,100%{transform:translateX(0);opacity:.35}50%{transform:translateX(4px);opacity:1}}
+  .dd .dd-num{opacity:0;transform:translateY(26px) scale(.85);transition:opacity .5s ease .15s,transform .6s cubic-bezier(.2,1.5,.4,1) .15s}
+  .dd.in .dd-num{opacity:1;transform:none}
+  .dd.in:hover .dd-num{transform:translateY(-4px) rotate(-3deg)}
+  .days5 h2.big{margin-bottom:22px}
+
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal,.bubble{opacity:1;transform:none}}
 </style>
 </head>
@@ -526,6 +553,55 @@
       <div class="fire reveal"><span>🤳🏽</span><p>How to turn ONE piece of content into more profile visits, enquiries and potential buyers WITHOUT posting 47 times a week.</p></div>
       <div class="fire reveal"><span>🤳🏽</span><p>How to stop creating content that gets “LOVE THIS 😍” comments and start creating posts that have people seriously considering BUYING from you.</p></div>
       <div class="fire reveal"><span>🤳🏽</span><p>EXACTLY what I'd change in your hooks, captions and posts to get more of the RIGHT people interested in what you sell.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="days5">
+  <div class="wrap">
+    <h2 class="big reveal">Content With Benefits 💋</h2>
+    <div class="d5-flow reveal"><span>Attention</span> <i>→</i> <span>Desire</span> <i>→</i> <span>Decision</span> <i>→</i> <span>Purchase</span> <i>→</i> <span>Repeat</span></div>
+    <div class="dd-list">
+      <div class="dd reveal">
+        <div class="dd-num"><small>Day</small>01</div>
+        <div class="dd-body">
+          <span class="dd-k">GET FOUND</span>
+          <h3>Attract people who actually BUY.</h3>
+          <p>Learn how to create hooks and content that attract potential customers, not just random views and followers.</p>
+        </div>
+      </div>
+      <div class="dd reveal">
+        <div class="dd-num"><small>Day</small>02</div>
+        <div class="dd-body">
+          <span class="dd-k">GET WANTED</span>
+          <h3>Make your offer a NO-BRAINER.</h3>
+          <p>Learn how to make people recognise their problem, understand why they need your solution and actually WANT what you're selling.</p>
+        </div>
+      </div>
+      <div class="dd reveal">
+        <div class="dd-num"><small>Day</small>03</div>
+        <div class="dd-body">
+          <span class="dd-k">GET CONSIDERED</span>
+          <h3>Turn followers into potential buyers.</h3>
+          <p>Create content that answers the questions, doubts and objections people have BEFORE they're ready to hand over their money.</p>
+        </div>
+      </div>
+      <div class="dd reveal">
+        <div class="dd-num"><small>Day</small>04</div>
+        <div class="dd-body">
+          <span class="dd-k">GET PAID</span>
+          <h3>Give people a reason to BUY NOW.</h3>
+          <p>Learn how to bridge your content to your offer, make compelling invitations and get more people clicking through to buy.</p>
+        </div>
+      </div>
+      <div class="dd reveal">
+        <div class="dd-num"><small>Day</small>05</div>
+        <div class="dd-body">
+          <span class="dd-k">GET REPEATABLE</span>
+          <h3>Stop guessing what to post every Monday.</h3>
+          <p>Put everything together into a simple content plan that attracts, warms up and sells to your audience without needing to post 47 times a week.</p>
+        </div>
+      </div>
     </div>
   </div>
 </section>
