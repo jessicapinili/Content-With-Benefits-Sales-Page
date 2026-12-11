@@ -159,3 +159,6 @@ body.typing footer{display:none}
 .pl{position:relative}.mic{position:absolute;pointer-events:none;font-size:20px;animation:micpop 1.3s ease-out forwards;z-index:5}
 @keyframes micpop{0%{opacity:0;transform:translate(0,0) scale(.4)}20%{opacity:1;transform:translate(var(--dx),-18px) scale(1.1)}100%{opacity:0;transform:translate(calc(var(--dx)*2),-70px) scale(.8) rotate(var(--r))}}
 @media(prefers-reduced-motion:reduce){.mic{display:none}}
+
+footer{position:static;margin-top:40px}body{padding-bottom:0}
+body.locked footer{position:fixed}
