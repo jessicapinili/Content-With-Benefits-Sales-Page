@@ -202,3 +202,6 @@ setInterval(()=>{ if(PAGE==='dashboard') renderHome(); },60000);
 route();
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('in'),150);io.unobserve(e.target);}}),{threshold:.2});
 document.querySelectorAll('.pop').forEach(el=>io.observe(el));
+
+document.addEventListener('focusin',e=>{if(e.target.matches('input,textarea'))document.body.classList.add('typing');});
+document.addEventListener('focusout',e=>{if(e.target.matches('input,textarea'))document.body.classList.remove('typing');});

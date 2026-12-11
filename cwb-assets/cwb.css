@@ -150,3 +150,6 @@ body{padding-bottom:110px}
 .gerr{color:#ffb3c1!important;min-height:1em;font-size:14px!important}
 body.locked{overflow:hidden}
 @media(max-width:520px){.acc .sh{font-size:18px}.how{padding:20px 18px}.flow{font-size:11.5px;gap:4px;flex-wrap:nowrap}.day{grid-template-columns:58px 1fr;}.day .go{grid-column:1/-1;text-align:center}.num{font-size:34px}}
+
+body.typing footer{display:none}
+#gate{overflow-y:auto;padding-bottom:140px}
