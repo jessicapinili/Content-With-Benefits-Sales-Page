@@ -173,7 +173,7 @@ function wirePlayer(el){
   au.addEventListener('timeupdate',()=>{if(Date.now()-last>2000){last=Date.now();store.set(posKey(di,j),au.currentTime);store.set('cwb_last',{d:di,j});}
     if(au.duration&&au.currentTime/au.duration>.95&&!el.classList.contains('done')){store.set(doneKey(di,j),1);el.classList.add('done');}});
   au.addEventListener('pause',()=>{store.set(posKey(di,j),au.currentTime);el.classList.remove('playing');});
-  au.addEventListener('play',()=>el.classList.add('playing'));
+  au.addEventListener('play',()=>{el.classList.add('playing');mics(el,btn);});
   au.addEventListener('timeupdate',()=>{fill.style.width=(au.currentTime/au.duration*100||0)+'%';t.textContent=fmt(au.duration-au.currentTime);});
   au.addEventListener('ended',()=>{btn.innerHTML=PLAY;const nx=el.nextElementSibling;if(nx&&nx.querySelector('audio').getAttribute('src'))nx.querySelector('.play').click();});
   btn.onclick=()=>{
@@ -205,3 +205,9 @@ document.querySelectorAll('.pop').forEach(el=>io.observe(el));
 
 document.addEventListener('focusin',e=>{if(e.target.matches('input,textarea'))document.body.classList.add('typing');});
 document.addEventListener('focusout',e=>{if(e.target.matches('input,textarea'))document.body.classList.remove('typing');});
+
+function mics(el,btn){const r=el.getBoundingClientRect(),b=btn.getBoundingClientRect();
+ for(let k=0;k<6;k++){const m=document.createElement('span');m.className='mic';m.textContent='🎙️';
+  m.style.left=(b.left-r.left+b.width/2-10)+'px';m.style.top=(b.top-r.top-4)+'px';
+  m.style.setProperty('--dx',(Math.random()*60-30)+'px');m.style.setProperty('--r',(Math.random()*50-25)+'deg');
+  m.style.animationDelay=(k*.08)+'s';el.appendChild(m);setTimeout(()=>m.remove(),1900);}}
