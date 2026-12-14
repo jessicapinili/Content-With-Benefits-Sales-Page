@@ -182,7 +182,7 @@ function wirePlayer(el){
   btn.onclick=()=>{
     setMeta(el);
     if(!au.getAttribute('src')) return;
-    if(au.paused){document.querySelectorAll('audio').forEach(o=>{if(o!==au){o.pause();o.closest('.pl').querySelector('.play').innerHTML=PLAY;}});au.play();btn.innerHTML=PAUSE;}
+    if(au.paused){document.querySelectorAll('audio').forEach(o=>{if(o!==au){o.pause();const pb=o.closest('.pl')&&o.closest('.pl').querySelector('.play');if(pb)pb.innerHTML=PLAY;}});au.play();btn.innerHTML=PAUSE;}
     else{au.pause();btn.innerHTML=PLAY;}
   };
   el.querySelector('.cover').onclick=()=>btn.click();
