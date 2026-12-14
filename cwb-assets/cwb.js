@@ -29,6 +29,7 @@ setInterval(()=>{if(document.getElementById('gate').style.display==='none'&&!okS
 const PH = () => Array.from({length:5},(_,i)=>({title:`Audio title coming soon`,src:"",points:["Key point 1","Key point 2","Key point 3"]}));
 const DAYS = [
  {n:"01",tag:"GET FOUND",title:"Attract people who actually BUY, not just follow.",desc:"Learn how to attract people who actually want to BUY, not just follow.",date:"2026-12-11",
+  bonus:[{"title": "How your content shapes what people know you for, and whether that attracts followers or actual buyers.", "desc": "", "src": "/cwb-audio/day1-bonus1.mp3"}, {"title": "Reusing successful carousel hooks in videos and adapting proven content ideas across formats.", "desc": "", "src": "/cwb-audio/day1-bonus2.mp3"}],
   frameworks:[{"name": "THE \"THAT'S LITERALLY ME\" FRAMEWORK", "purpose": "Make the right person recognise themselves within the first few seconds.", "steps": [["IDENTIFY", "Describe a very specific situation your buyer is experiencing."], ["AGITATE", "Explain what makes that situation frustrating."], ["REVEAL", "Show them something they might not have considered."], ["TEACH", "Give them one useful insight or action."], ["BRIDGE", "Connect the lesson to the problem your offer solves."]], "template": "\"You're [specific situation], even though you've already [what they've tried].\n\nAnd the frustrating part? [What keeps happening].\n\nHere's what you might be missing: [specific insight].\n\nInstead of [common action], try [better action].\n\nBecause [why this matters].\""}, {"name": "THE FAILED ATTEMPT FRAMEWORK", "purpose": "Attract people who've already tried to solve a problem but haven't got the result they wanted.", "steps": [["CALL OUT", "Name what they've already tried."], ["FRUSTRATION", "Identify what's still not working."], ["DIAGNOSIS", "Explain one possible reason."], ["SHIFT", "Introduce a better approach."], ["ACTION", "Give them something practical to try."]], "template": "\"You've tried [solution 1], [solution 2] and [solution 3].\n\nBut you're STILL [unwanted result].\n\nHere's one reason this might be happening.\n\n[Explanation].\n\nBefore you try another [solution], check [specific factor].\""}],
   audios:[
    {title:"Your content can be popular and STILL be bad for business",sub:"The difference between attention and qualified attention.",src:"/cwb-audio/day1-audio1.mp3",points:["More views don't automatically mean more potential buyers.","Someone enjoying your content doesn't mean they want what you sell.","The RIGHT 1,000 people can be more valuable than 50,000 people who have no interest in buying.","Before posting, ask yourself: \"Who will this attract, and why would they care about my offer?\"","You want content that attracts attention from people who have a reason to buy, not just people who like watching."]},
@@ -102,6 +103,7 @@ function renderDay(i){
   const dc=doneCount(i);
   document.getElementById('dhead').innerHTML = `<div class="dtop"><div class="dnum"><small>DAY</small><span>${d.n}</span></div><div><div class="dtag">${d.tag}</div><h2>${d.title}</h2></div></div><p>${d.desc}</p><div class="dmeta"><span>${d.audios.length} AUDIOS</span><span>${dc}/${d.audios.length} LISTENED</span></div>`;
   document.getElementById('fw').innerHTML = (d.frameworks&&d.frameworks.length)? d.frameworks.map(fwCard).join('')+TURN : '<div class="fw"><strong>Frameworks coming soon 🧩</strong>Day '+d.n+' frameworks will drop here.</div>';
+  renderBonus(i);
   tab('a');
   document.getElementById('players').innerHTML = d.audios.map((a,j)=>`
     <div class="pl" data-j="${j}">
@@ -163,7 +165,7 @@ function fwCard(f,k){return `<div class="fwc">
 function cp(b){const t=b.closest('.tpl').querySelector('pre').innerText,done=()=>{b.textContent='✓ Copied';setTimeout(()=>b.textContent='⧉ Copy',1600);};
  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(done).catch(()=>fb(t,done));}else fb(t,done);}
 function fb(t,done){const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');done();}catch(e){}a.remove();}
-function tab(t){document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));document.getElementById('players').style.display=t==='a'?'grid':'none';document.getElementById('fw').style.display=t==='f'?'block':'none';if(t==='f')document.querySelectorAll('audio').forEach(a=>{if(!a.paused)a.pause();});}
+function tab(t){document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));document.getElementById('players').style.display=t==='a'?'grid':'none';document.getElementById('fw').style.display=t==='f'?'block':'none';const bx=document.getElementById('bonus');if(bx)bx.style.display=t==='b'?'block':'none';if(t!=='a')document.querySelectorAll('#players audio').forEach(a=>a.pause());if(t!=='b')document.querySelectorAll('#bonus audio').forEach(a=>a.pause());}
 function wirePlayer(el){
   const au = el.querySelector('audio'), btn = el.querySelector('.play'), fill = el.querySelector('.fill'), t = el.querySelector('.time');
   const di=CUR_DAY, j=+el.dataset.j;
@@ -211,3 +213,39 @@ function mics(el,btn){const r=el.getBoundingClientRect(),b=btn.getBoundingClient
   m.style.left=(b.left-r.left+b.width/2-10)+'px';m.style.top=(b.top-r.top-4)+'px';
   m.style.setProperty('--dx',(Math.random()*60-30)+'px');m.style.setProperty('--r',(Math.random()*50-25)+'deg');
   m.style.animationDelay=(k*.08)+'s';el.appendChild(m);setTimeout(()=>m.remove(),1900);}}
+
+/* ===== EXTRAS: bonus mini workshops (voice notes from Google Chat) =====
+   Add to a day as  bonus:[{title:"...", desc:"One sentence.", src:"/cwb-audio/day1-bonus1.mp3"}]  */
+function bars(){return Array.from({length:34},(_,k)=>Math.round(30+60*Math.abs(Math.sin(k*1.7)*Math.cos(k*.6))));}
+function renderBonus(i){
+  const box=document.getElementById('bonus'); if(!box) return;
+  const d=DAYS[i], B=(d.bonus&&d.bonus.length)?d.bonus:[{title:"Bonus mini workshop coming soon",desc:"",src:""},{title:"Bonus mini workshop coming soon",desc:"",src:""}];
+  box.innerHTML=`<div class="bx-intro"><b>🎁 Bonus mini workshops</b>Extra voice notes from our Day ${d.n} Google Chat thread.</div>`+B.map((b,k)=>`
+   <div class="vn" data-k="${k}">
+     <div class="vn-top"><span class="vn-tag">BONUS ${String(k+1).padStart(2,'0')}</span><span class="vn-from">from Google Chat 💬</span></div>
+     <div class="vn-title">${b.title}</div>
+     ${b.desc?`<div class="vn-desc">${b.desc}</div>`:''}
+     <div class="vn-bubble">
+       <button class="vn-play" aria-label="Play">${PLAY}</button>
+       <div class="vn-wave">${bars().map(h=>`<i style="height:${h}%"></i>`).join('')}</div>
+       <span class="vn-time">0:00</span>
+       <button class="vn-spd">1x</button>
+     </div>
+     ${b.src?'':'<div class="vn-soon">Dropping soon.</div>'}
+     <audio preload="metadata" src="${b.src}"></audio>
+   </div>`).join('');
+  box.querySelectorAll('.vn').forEach(el=>wireBonus(el,i,B));
+}
+function wireBonus(el,di,B){
+  const au=el.querySelector('audio'),btn=el.querySelector('.vn-play'),bars=[...el.querySelectorAll('.vn-wave i')],t=el.querySelector('.vn-time'),k=+el.dataset.k,key=`cwb_bpos_${di}_${k}`;
+  const paint=()=>{const p=au.duration?au.currentTime/au.duration:0;bars.forEach((b,n)=>b.classList.toggle('on',n/bars.length<p));t.textContent=fmt((au.duration||0)-au.currentTime);};
+  au.addEventListener('loadedmetadata',()=>{const p=store.get(key);if(p&&p<au.duration-3)au.currentTime=p;paint();});
+  let last=0;au.addEventListener('timeupdate',()=>{paint();if(Date.now()-last>2000){last=Date.now();store.set(key,au.currentTime);}});
+  au.addEventListener('pause',()=>{store.set(key,au.currentTime);btn.innerHTML=PLAY;el.classList.remove('playing');});
+  au.addEventListener('play',()=>{btn.innerHTML=PAUSE;el.classList.add('playing');mics(el,btn);
+    if('mediaSession' in navigator){try{navigator.mediaSession.metadata=new MediaMetadata({title:`Day ${DAYS[di].n} · Bonus ${String(k+1).padStart(2,'0')}`,artist:'Hosted By Jess Pinili',album:B[k].title,artwork:[{src:COVER,sizes:'512x512',type:'image/png'}]});}catch(e){}}});
+  au.addEventListener('ended',()=>{btn.innerHTML=PLAY;});
+  btn.onclick=()=>{if(!au.getAttribute('src'))return;if(au.paused){document.querySelectorAll('audio').forEach(o=>{if(o!==au)o.pause();});au.play();}else au.pause();};
+  el.querySelector('.vn-wave').onclick=e=>{const r=e.currentTarget.getBoundingClientRect();if(au.duration)au.currentTime=(e.clientX-r.left)/r.width*au.duration;};
+  const SP=[1,1.2,1.5,2],sb=el.querySelector('.vn-spd');sb.onclick=()=>{const n=SP[(SP.indexOf(au.playbackRate)+1)%SP.length]||1;au.playbackRate=n;sb.textContent=n+'x';};
+}

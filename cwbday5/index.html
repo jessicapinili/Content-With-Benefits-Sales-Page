@@ -24,7 +24,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/cwb-assets/cwb.css?v=5">
+<link rel="stylesheet" href="/cwb-assets/cwb.css?v=7">
 </head>
 <body>
 <div id="gate" style="display:none">
@@ -106,9 +106,10 @@
   <div id="dayView">
     <button class="back" onclick="GO('/cwbdashboard/')">← All days</button>
     <div class="dhead" id="dhead"></div>
-    <div class="tabs" role="tablist"><button class="on" data-t="a" onclick="tab('a')">🎧 Audios</button><button data-t="f" onclick="tab('f')">🧩 Frameworks</button></div>
+    <div class="tabs" role="tablist"><button class="on" data-t="a" onclick="tab('a')">🎧 Audios</button><button data-t="f" onclick="tab('f')">🧩 Frameworks</button><button data-t="b" onclick="tab('b')">🎁 Extras</button></div>
     <div class="players" id="players"></div>
     <div id="fw" style="display:none"></div>
+    <div id="bonus" style="display:none"></div>
     <button class="next" id="nextBtn"></button>
   </div>
 </main>
@@ -120,6 +121,6 @@
 </footer>
 
 <script>window.CWB_PAGE="day5";</script>
-<script src="/cwb-assets/cwb.js?v=9"></script>
+<script src="/cwb-assets/cwb.js?v=11"></script>
 </body>
 </html>
