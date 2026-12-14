@@ -178,3 +178,11 @@ body.locked footer{position:fixed}
 .vn-spd{background:var(--bg);color:var(--cream);border:0;border-radius:20px;font:inherit;font-size:11px;font-weight:800;padding:5px 8px;cursor:pointer}
 .vn-soon{font-size:13px;font-style:italic;color:#5C1429;margin-top:10px}
 .tabs button{white-space:nowrap;font-size:13px;padding:12px 4px}
+
+.learn{margin-top:34px;background:rgba(201,181,245,.07);border:1px solid rgba(201,181,245,.18);border-radius:22px;padding:22px 16px}
+.learn #resume:empty{display:none}
+@media(min-width:521px){.learn{padding:28px 24px}}
+.learn .resume{margin-top:0}
+.lhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}.lhead .sh{margin:0}
+.rmini{background:rgba(201,181,245,.14);border:1px solid rgba(201,181,245,.45);color:var(--cream);font:inherit;font-size:12px;font-weight:700;padding:7px 12px;border-radius:20px;cursor:pointer;white-space:nowrap}
+.rmini span{color:var(--lav);font-weight:500;margin-left:4px}.rmini:hover{background:rgba(201,181,245,.25)}

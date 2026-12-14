@@ -62,7 +62,7 @@ const isOpen = d => PREVIEW || Date.now() >= unlockAt(d.date);
 const nice = d => unlockAt(d.date).toLocaleDateString('en-AU',{weekday:'long',day:'numeric',month:'long',timeZone:'Australia/Brisbane'});
 
 document.getElementById('mq3').textContent=('FROM “LOVE THIS!” TO “WHERE DO I PAY?!” · ').repeat(10);
-document.getElementById('mq2').textContent=('ATTENTION → DESIRE → DECISION → PURCHASE → REPEAT · ').repeat(10);
+(document.getElementById('mq2')||{}).textContent=('ATTENTION → DESIRE → DECISION → PURCHASE → REPEAT · ').repeat(10);
 document.getElementById('mq').textContent = ("5 DAYS · 5 CONTENT SHIFTS · FROM “LOVE THIS!” TO “WHERE DO I PAY?!” · ").repeat(8);
 
 function countdown(d){
@@ -77,8 +77,8 @@ document.addEventListener('scroll',e=>{if(e.target.id==='tcar')tdots();},true);
 function renderResume(){
   const box=document.getElementById('resume'), L=store.get('cwb_last');
   if(!L||!DAYS[L.d]||!isOpen(DAYS[L.d])){box.innerHTML='';return;}
-  const d=DAYS[L.d],a=d.audios[L.j];
-  box.innerHTML=`<button class="resume" onclick="GO('/cwbday${L.d+1}/?a=${L.j+1}')">▶ Pick up where you left off<small>Day ${d.n} · Audio ${String(L.j+1).padStart(2,'0')}: ${a.title}</small></button>`;
+  const d=DAYS[L.d];
+  box.innerHTML=`<button class="rmini" onclick="GO('/cwbday${L.d+1}/?a=${L.j+1}')">▶ Pick up where you left off <span>Day ${d.n} · Audio ${String(L.j+1).padStart(2,'0')}</span></button>`;
 }
 function renderHome(){
   renderResume();setTimeout(tdots,0);
