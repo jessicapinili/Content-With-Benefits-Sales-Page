@@ -1,15 +1,16 @@
-const ACCESS_CODE='CWBGROUP4';
+const ACCESS_CODES=['CWBGROUP4','WMHQINSIDER'];
 const PAGE=window.CWB_PAGE||'dashboard';
 const GO=p=>location.href=p;
 const DAYURL=i=>'/cwbday'+(i+1)+'/';
 // Logs everyone out each time a new day goes live (midnight Brisbane, 14 to 18 Dec)
 const DROP_DATES=['2026-12-14','2026-12-15','2026-12-16','2026-12-17','2026-12-18'];
 const dropNow=()=>DROP_DATES.filter(d=>Date.now()>=new Date(d+'T00:00:00+10:00')).length;
-function okStored(){try{return localStorage.getItem('cwb_access')===ACCESS_CODE+'|'+dropNow()}catch(e){return false}}
+function myCode(){try{return (localStorage.getItem('cwb_access')||'').split('|')[0]}catch(e){return ''}}
+function okStored(){try{const [c,d]=(localStorage.getItem('cwb_access')||'').split('|');return ACCESS_CODES.includes(c)&&d===String(dropNow())}catch(e){return false}}
 function logout(){try{localStorage.removeItem('cwb_access')}catch(e){}document.querySelectorAll('audio').forEach(a=>a.pause());if(PAGE!=='access'){location.replace('/accesspage/?next='+encodeURIComponent(location.pathname));return;}document.getElementById('code').value='';document.getElementById('gerr').textContent='';document.getElementById('gate').style.display='grid';document.body.classList.add('locked');clearInterval(nt);nt=setInterval(popNote,1300);window.scrollTo(0,0);}
 function openGate(){document.getElementById('gate').style.display='none';document.body.classList.remove('locked');}
 function unlock(){const v=document.getElementById('code').value.trim().toUpperCase();
- if(v===ACCESS_CODE){try{localStorage.setItem('cwb_access',v+'|'+dropNow())}catch(e){}const nx=new URLSearchParams(location.search).get('next');GO(nx&&/^\/cwb(dashboard|day[1-5])\/?$/.test(nx)?nx:'/cwbdashboard/');}
+ if(ACCESS_CODES.includes(v)){try{localStorage.setItem('cwb_access',v+'|'+dropNow())}catch(e){}const nx=new URLSearchParams(location.search).get('next');GO(nx&&/^\/cwb(dashboard|day[1-5])\/?$/.test(nx)?nx:'/cwbdashboard/');}
  else{document.getElementById('gerr').textContent="That code doesn't match. Check Google Chat for yours.";}
  return false;}
 const NOTES=[["GOOGLE CHAT","Day 01 is live 🎧"],["INSTAGRAM","New DM: \"Where do I pay?!\""],["NEW ENQUIRY","\"Is this still available?\" 👀"],["KA-CHING","New sale 💸"],["GOOGLE CHAT","Jess replied in your thread 💬"],["INSTAGRAM","Someone shared your post 📲"],["NEW ENQUIRY","\"Can I book a call?\""],["KA-CHING","Payment received 🤳🏽"]];
@@ -249,3 +250,5 @@ function wireBonus(el,di,B){
   el.querySelector('.vn-wave').onclick=e=>{const r=e.currentTarget.getBoundingClientRect();if(au.duration)au.currentTime=(e.clientX-r.left)/r.width*au.duration;};
   const SP=[1,1.2,1.5,2],sb=el.querySelector('.vn-spd');sb.onclick=()=>{const n=SP[(SP.indexOf(au.playbackRate)+1)%SP.length]||1;au.playbackRate=n;sb.textContent=n+'x';};
 }
+
+document.querySelectorAll('.mycode').forEach(e=>{const c=myCode();if(ACCESS_CODES.includes(c))e.textContent=c;});
