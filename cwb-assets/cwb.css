@@ -186,3 +186,5 @@ body.locked footer{position:fixed}
 .lhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}.lhead .sh{margin:0}
 .rmini{background:rgba(201,181,245,.14);border:1px solid rgba(201,181,245,.45);color:var(--cream);font:inherit;font-size:12px;font-weight:700;padding:7px 12px;border-radius:20px;cursor:pointer;white-space:nowrap}
 .rmini span{color:var(--lav);font-weight:500;margin-left:4px}.rmini:hover{background:rgba(201,181,245,.25)}
+.vpdf{position:relative;margin-top:16px;background:var(--lav);color:var(--bg);border-radius:22px 22px 22px 6px;padding:18px;box-shadow:5px 5px 0 var(--cream)}.vpdf .vn-from{color:var(--bg)}
+.pdfbtn{display:block;margin-top:14px;background:var(--bg);color:var(--cream);text-decoration:none;font-weight:800;text-align:center;padding:13px;border-radius:12px}
