@@ -231,7 +231,7 @@ function renderBonus(i){
    <div class="vlink"><div class="vn-top"><span class="vn-tag">${b.tag||'BONUS'}</span><span class="vn-from">from Jess 🤳🏽</span></div><div class="vn-title">${b.title}</div><div class="vn-desc">${b.desc||''}</div>${b.proof?`<img class="vproof" src="${b.proof}" alt="What a member said about the hooks dashboard" loading="lazy">`:''}<a class="pdfbtn" href="${b.href}" target="_blank" rel="noopener">${b.cta||'Take a look →'}</a></div>`:b.type==='pdf'?`
    <div class="vpdf"><div class="vn-top"><span class="vn-tag">DOWNLOAD</span><span class="vn-from">${b.desc||'PDF'} 📄</span></div><div class="vn-title">${b.title}</div><a class="pdfbtn" href="${b.href}" download="${b.filename}">⬇ Download the PDF</a></div>`:`
    <div class="vn" data-k="${k}">
-     <div class="vn-top"><span class="vn-tag">BONUS ${String(k+1).padStart(2,'0')}</span><span class="vn-from">from Jess 🎙️</span></div>
+     <div class="vn-top"><span class="vn-tag">BONUS ${String(k+1).padStart(2,'0')}</span><span class="vn-from">from the live round of CwB 🎙️</span></div>
      <div class="vn-title">${b.title}</div>
      ${b.desc?`<div class="vn-desc">${b.desc}</div>`:''}
      <div class="vn-bubble">
