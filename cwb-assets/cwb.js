@@ -1,4 +1,4 @@
-const ACCESS_CODES=['CWBGROUP4','WMHQINSIDER'];
+const ACCESS_CODES=['CWBGROUP4','WMHQINSIDER','CWBACCESS'];
 const PAGE=window.CWB_PAGE||'dashboard';
 const GO=p=>location.href=p;
 const DAYURL=i=>'/cwbday'+(i+1)+'/';
@@ -11,9 +11,9 @@ function logout(){try{localStorage.removeItem('cwb_access')}catch(e){}document.q
 function openGate(){document.getElementById('gate').style.display='none';document.body.classList.remove('locked');}
 function unlock(){const v=document.getElementById('code').value.trim().toUpperCase();
  if(ACCESS_CODES.includes(v)){try{localStorage.setItem('cwb_access',v+'|'+dropNow())}catch(e){}const nx=new URLSearchParams(location.search).get('next');GO(nx&&/^\/cwb(dashboard|day[1-5])\/?$/.test(nx)?nx:'/cwbdashboard/');}
- else{document.getElementById('gerr').textContent="That code doesn't match. Check Google Chat for yours.";}
+ else{document.getElementById('gerr').textContent="That code doesn't match. Check the code you were sent and try again.";}
  return false;}
-const NOTES=[["GOOGLE CHAT","Day 01 is live 🎧"],["INSTAGRAM","New DM: \"Where do I pay?!\""],["NEW ENQUIRY","\"Is this still available?\" 👀"],["KA-CHING","New sale 💸"],["GOOGLE CHAT","Jess replied in your thread 💬"],["INSTAGRAM","Someone shared your post 📲"],["NEW ENQUIRY","\"Can I book a call?\""],["KA-CHING","Payment received 🤳🏽"]];
+const NOTES=[["NEW AUDIO","Day 01 is ready 🎧"],["INSTAGRAM","New DM: \"Where do I pay?!\""],["NEW ENQUIRY","\"Is this still available?\" 👀"],["KA-CHING","New sale 💸"],["INSTAGRAM","Someone saved your post 🔖"],["INSTAGRAM","Someone shared your post 📲"],["NEW ENQUIRY","\"Can I book a call?\""],["KA-CHING","Payment received 🤳🏽"]];
 let ni=0,nt=null;
 function popNote(){const box=document.getElementById('notes');if(!box||document.getElementById('gate').style.display==='none'){clearInterval(nt);return;}
  const [h,t]=NOTES[ni++%NOTES.length],n=document.createElement('div');n.className='note';n.innerHTML='<b>'+h+'</b>'+t;
@@ -219,19 +219,19 @@ function mics(el,btn){const r=el.getBoundingClientRect(),b=btn.getBoundingClient
   m.style.setProperty('--dx',(Math.random()*60-30)+'px');m.style.setProperty('--r',(Math.random()*50-25)+'deg');
   m.style.animationDelay=(k*.08)+'s';el.appendChild(m);setTimeout(()=>m.remove(),1900);}}
 
-/* ===== EXTRAS: bonus mini workshops (voice notes from Google Chat) =====
+/* ===== EXTRAS: bonus mini workshops (extra voice notes) =====
    Add to a day as  bonus:[{title:"...", desc:"One sentence.", src:"/cwb-audio/day1-bonus1.mp3"}]  */
 function bars(){return Array.from({length:34},(_,k)=>Math.round(30+60*Math.abs(Math.sin(k*1.7)*Math.cos(k*.6))));}
 function renderBonus(i){
   const box=document.getElementById('bonus'); if(!box) return;
   const d=DAYS[i], B=d.bonus||[];
-  if(!B.length){box.innerHTML=`<div class="bx-intro"><b>🎁 Bonus mini workshops</b>To come. Keep an eye on the Day ${d.n} Google Chat thread.</div>`;return;}
+  if(!B.length){box.innerHTML=`<div class="bx-intro"><b>🎁 Bonus mini workshops</b>More extras for Day ${d.n} to come.</div>`;return;}
   const hasAudio=B.some(b=>!b.type);
-  box.innerHTML=`<div class="bx-intro"><b>🎁 Bonus ${hasAudio?'mini workshops':'extras'}</b>${hasAudio?`Extra voice notes from our Day ${d.n} Google Chat thread.`:`Extra resources for Day ${d.n}.`}</div>`+B.map((b,k)=>b.type==='link'?`
+  box.innerHTML=`<div class="bx-intro"><b>🎁 Bonus ${hasAudio?'mini workshops':'extras'}</b>${hasAudio?`Extra voice notes for Day ${d.n}.`:`Extra resources for Day ${d.n}.`}</div>`+B.map((b,k)=>b.type==='link'?`
    <div class="vlink"><div class="vn-top"><span class="vn-tag">${b.tag||'BONUS'}</span><span class="vn-from">from Jess 🤳🏽</span></div><div class="vn-title">${b.title}</div><div class="vn-desc">${b.desc||''}</div>${b.proof?`<img class="vproof" src="${b.proof}" alt="What a member said about the hooks dashboard" loading="lazy">`:''}<a class="pdfbtn" href="${b.href}" target="_blank" rel="noopener">${b.cta||'Take a look →'}</a></div>`:b.type==='pdf'?`
    <div class="vpdf"><div class="vn-top"><span class="vn-tag">DOWNLOAD</span><span class="vn-from">${b.desc||'PDF'} 📄</span></div><div class="vn-title">${b.title}</div><a class="pdfbtn" href="${b.href}" download="${b.filename}">⬇ Download the PDF</a></div>`:`
    <div class="vn" data-k="${k}">
-     <div class="vn-top"><span class="vn-tag">BONUS ${String(k+1).padStart(2,'0')}</span><span class="vn-from">from Google Chat 💬</span></div>
+     <div class="vn-top"><span class="vn-tag">BONUS ${String(k+1).padStart(2,'0')}</span><span class="vn-from">from Jess 🎙️</span></div>
      <div class="vn-title">${b.title}</div>
      ${b.desc?`<div class="vn-desc">${b.desc}</div>`:''}
      <div class="vn-bubble">
